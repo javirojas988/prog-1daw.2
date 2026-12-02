@@ -1,0 +1,20 @@
+public Barco ( x x x){
+    if (tamanio <= 0 ){
+        throw new RutineException
+    }
+    this. x = X ;
+}
+
+haces un clase  excepcion tambien 
+
+en el toString()  metemos con this.;;
+
+
+
+CONCEPTO NUEVO ; 
+Clases Abstractas 
+// 
+public abstract class {
+
+    public abstract String mensajeDerrota();
+}º
