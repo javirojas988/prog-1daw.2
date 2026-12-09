@@ -80,12 +80,29 @@ public class Tablero {
             for (int c = y - 1; c <= y + 1; c++) {
                 tCeldas[y][x].setOculta(false);
                 if ( tCeldas[y][x].getMinasColindantes() == 0 && !tCeldas[y][x].esMina()){
-                    // minas0(x, y); esto no podría ser por que ya se mira otra vez al mismo que 
+                    // minas0(x, y); esto no podría  ser por que ya se mira otra vez al mismo que 
                 }
             }
+        
         }
     }
 
+    public boolean win(){
+        int minasSeguras = TAMANIO*TAMANIO - minas ; 
+        for (int i = 0; i < tCeldas.length; i++) {
+            for (int j = 0; j < tCeldas.length; j++) {
+                if ( !tCeldas[i][j].esMina() && !tCeldas[i][j].isOculta()){
+                    minasSeguras--;
+                }
+            }
+        }
+        if (minasSeguras == 0 ){
+            return true ;
+
+        } else {
+            return false ; 
+        }
+    }
     @Override
     public String toString() {
         String cadena = "";

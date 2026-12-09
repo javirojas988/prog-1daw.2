@@ -47,7 +47,10 @@ public class App {
             }else{
                 t1.bandera(x, y);
             }
-
+            if (t1.win()){
+                repetir = false ; 
+                System.out.println("Ganaste papero. .. :. . .: . . . .. ");
+            }
 
         } while (repetir);
     }
