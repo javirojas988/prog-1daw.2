@@ -37,8 +37,8 @@ public class App {
         boolean repetir = true; 
         int opcion ; 
         do {
-            System.out.println("hora "+ parking.getHora());
-            System.out.print("----------\n1: Entrada:\n2: salida\n3: Busca\n4: Mostrar PK\n5: Cerrar jornada\nIntroduzca opción: ");
+            System.out.println("----------\nhora "+ parking.getHora());
+            System.out.print("1: Entrada:\n2: salida\n3: Busca\n4: Mostrar PK\n5: Cerrar jornada\nIntroduzca opción: ");
             opcion = lecturaSegura();
             try {
                 switch (opcion) {

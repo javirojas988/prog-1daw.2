@@ -63,7 +63,10 @@ public class Tablero {
         if (tCeldas[y][x].esMina()) {
             return true;
         } else {
-            minas0(x, y);
+            if ( tCeldas[y][x].getMinasColindantes() == 0 ){
+                minas0(x, y);
+            }   
+            
             return false;
         }
     }
@@ -73,17 +76,30 @@ public class Tablero {
     }
 
     // si las de alrededor son 0 pues las mostra tambien;
-    // como me daba pereza hacer lo de revisar alrededor a mano le pedi a claude
-    // no funciona
     public void minas0(int x, int y) {
-        for (int f = x - 1; f <= x + 1; f++) {
-            for (int c = y - 1; c <= y + 1; c++) {
-                tCeldas[y][x].setOculta(false);
-                if ( tCeldas[y][x].getMinasColindantes() == 0 && !tCeldas[y][x].esMina()){
-                    // minas0(x, y); esto no podría  ser por que ya se mira otra vez al mismo que 
-                }
-            }
-        
+        if (x + 1 < 8 && y - 1 >= 0 && !tCeldas[x + 1][y - 1].esMina()) { // up izq
+            tCeldas[x + 1][y - 1].setOculta(false);
+        }
+        if (x + 1 < 8 && !tCeldas[x + 1][y].esMina()) { // up
+            tCeldas[x + 1][y].setOculta(false);
+        }
+        if (x + 1 < 8 && y + 1 < 8 && !tCeldas[x + 1][y + 1].esMina()) { // up der
+            tCeldas[x + 1][y + 1].setOculta(false);
+        }
+        if (y - 1 >= 0 && !tCeldas[x][y - 1].esMina()) { // mid izq
+            tCeldas[x][y - 1].setOculta(false);
+        }
+        if (y + 1 < 8 && !tCeldas[x][y + 1].esMina()) { // mid der
+            tCeldas[x][y + 1].setOculta(false);
+        }
+        if (x - 1 >= 0 && y - 1 >= 0 && !tCeldas[x - 1][y - 1].esMina()) { // down izq
+            tCeldas[x - 1][y - 1].setOculta(false);
+        }
+        if (x - 1 >= 0 && !tCeldas[x - 1][y].esMina()) { // down
+            tCeldas[x - 1][y].setOculta(false);
+        }
+        if (x - 1 >= 0 && y + 1 < 8 && !tCeldas[x - 1][y + 1].esMina()) { // down der
+            tCeldas[x - 1][y + 1].setOculta(false);
         }
     }
 
