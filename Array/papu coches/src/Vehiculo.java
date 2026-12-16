@@ -36,4 +36,13 @@ public class Vehiculo {
     public String getSimbolo(){
         return "[ XXX ]";
     }
+    public int getMatricula() {
+        return matricula;
+    }
+    public double getTarifa() {
+        return tarifa;
+    }
+    public LocalTime getHoraEntrada() {
+        return horaEntrada;
+    }
 }
